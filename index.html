@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caracool T - Innovación y Precisión en Movimiento</title>
+    <style>
+        /* --- PALETA DE COLORES Y FUENTES --- */
+        :root {
+            --azul-oscuro: #0f2042;
+            --azul-claro: #1d3c78;
+            --gris-fondo: #f8f9fa;
+            --gris-texto: #4a4a4a;
+            --tono-tierra: #c29b61;
+            --tono-tierra-claro: #fcf8f2;
+            --blanco: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--gris-fondo);
+            color: var(--gris-texto);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* --- FONDO DIFUMINADO (MARCA DE AGUA) --- */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 70vw;
+            height: 70vw;
+            background-image: url('https://via.placeholder.com/800/0f2042/FFFFFF?text=MARCA+DE+AGUA+CARACOL');
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: contain;
+            opacity: 0.04;
+            z-index: -1;
+        }
+
+        /* --- NAVEGACIÓN --- */
+        nav {
+            background-color: var(--azul-oscuro);
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo-nav {
+            color: var(--blanco);
+            font-weight: 700;
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--blanco);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--tono-tierra);
+        }
+
+        /* --- ENCABEZADO / HERO SECTION --- */
+        header {
+            text-align: center;
+            padding: 6rem 1rem 4rem;
+            background: linear-gradient(135deg, var(--azul-oscuro) 0%, var(--azul-claro) 100%);
+            color: var(--blanco);
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            letter-spacing: 4px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        header p {
+            font-size: 1.3rem;
+            font-weight: 300;
+            max-width: 600px;
+            margin: 0 auto;
+            color: #e0e0e0;
+        }
+
+        /* --- SECCIONES GENERALES --- */
+        section {
+            padding: 5rem 10%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            color: var(--azul-oscuro);
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* --- MISIÓN Y VISIÓN --- */
+        .mision-vision-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background: var(--blanco);
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-top: 5px solid var(--azul-oscuro);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            color: var(--azul-oscuro);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        /* --- EL PRODUCTO --- */
+        .about-box {
+            background: var(--blanco);
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            text-align: center;
+            line-height: 1.8;
+        }
+
+        /* --- EL RINCÓN DE MARCO (NUEVA SECCIÓN) --- */
+        .marco-section {
+            background-color: var(--tono-tierra-claro);
+            border-radius: 16px;
+            padding: 4rem;
+            margin: 2rem 0;
+            border: 2px solid rgba(194, 155, 97, 0.3);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.03);
+        }
+
+        .marco-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .marco-texto h3 {
+            color: var(--azul-oscuro);
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .marco-texto p {
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .marco-imagen-container {
+            text-align: center;
+        }
+
+        .marco-imagen-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(15, 32, 66, 0.15);
+            border: 4px solid var(--blanco);
+            transition: transform 0.3s;
+        }
+
+        .marco-imagen-container img:hover {
+            transform: scale(1.02);
+        }
+
+        /* --- SOBRE NOSOTROS --- */
+        .founders {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .founder-profile {
+            font-weight: bold;
+            color: var(--azul-oscuro);
+        }
+
+        .founder-profile span {
+            display: block;
+            font-weight: normal;
+            font-size: 0.9rem;
+            color: var(--gris-texto);
+        }
+
+        /* --- CONTACTO --- */
+        .contact-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .contact-card {
+            background: var(--blanco);
+            padding: 2rem;
+            border-radius: 12px;
+            width: 280px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .btn-social {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 10px 20px;
+            background-color: var(--azul-oscuro);
+            color: var(--blanco);
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .btn-social:hover {
+            background-color: var(--tono-tierra);
+        }
+
+        /* --- PIE DE PÁGINA --- */
+        footer {
+            background-color: var(--azul-oscuro);
+            color: var(--blanco);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVEGACIÓN -->
+    <nav>
+        <a href="#" class="logo-nav">CARACOOL T</a>
+        <ul class="nav-links">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#mision-vision">Misión y Visión</a></li>
+            <li><a href="#producto">El Producto</a></li>
+            <li><a href="#marco">El Rincón de Marco</a></li>
+            <li><a href="#nosotros">Nosotros</a></li>
+            <li><a href="#contacto">Contáctenos</a></li>
+        </ul>
+    </nav>
+
+    <!-- ENCABEZADO -->
+    <header id="inicio">
+        <h1>Caracool T</h1>
+        <p>Innovación y precisión en movimiento. La herramienta que revoluciona el diseño técnico.</p>
+    </header>
+
+    <!-- MISIÓN Y VISIÓN -->
+    <section id="mision-vision">
+        <h2>Misión y Visión</h2>
+        <div class="mision-vision-grid">
+            <div class="card">
+                <h3>Nuestra Misión</h3>
+                <p>Transformar la experiencia del trazado y el dibujo técnico desarrollando herramientas portátiles, precisas y biomiméticas que se adapten con total flexibilidad al ritmo y movilidad de los estudiantes y creadores profesionales modernos.</p>
+            </div>
+            <div class="card">
+                <h3>Nuestra Visión</h3>
+                <p>Posicionarnos como la marca referente en innovación de instrumental técnico y de diseño en México, demostrando que la exactitud milimétrica y la rigidez profesional pueden evolucionar hacia formatos inteligentes y transportables.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- EL PRODUCTO -->
+    <section id="producto">
+        <h2>Nuestro Producto Estrella</h2>
+        <div class="about-box" style="border-left: 5px solid var(--tono-tierra);">
+            <p><strong>La Regla T Enrollable:</strong> Diseñada para guardarse compactamente sin perder la planitud ni la exactitud al extenderse. Representada orgullosamente por <em>Marco</em>, nuestra mascota y símbolo de adaptabilidad técnica.</p>
+        </div>
+    </section>
+
+    <!-- EL RINCÓN DE MARCO (NUEVO) -->
+    <section id="marco">
+        <div class="marco-section">
+            <div class="marco-grid">
+                <div class="marco-texto">
+                    <h3>El Rincón de Marco 🐌</h3>
+                    <p><strong>El alma detrás de la innovación técnica.</strong> Marco nunca fue un caracol ordinario; a diferencia de otros, su fascinación por la geometría y la simetría lo llevó a querer diseñar su propio mundo.</p>
+                    <p>Tras refugiarse de una tormenta en el restirador de un estudiante, descubrió su verdadera vocación al observar los planos y herramientas. Con un gran ingenio, transformó materiales abandonados en su equipo de trabajo: utilizó un trozo de acrílico para fabricar su regla T, rescató una mina de grafito y confeccionó su característica mochila con un fragmento de lona.</p>
+                    <p><em>Hoy, Marco representa la resiliencia, la paciencia y la adaptabilidad que todo creativo necesita en su día a día.</em></p>
+                </div>
+                <div class="marco-imagen-container">
+                    <img src="marco.png">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOBRE NOSOTROS -->
+    <section id="nosotros">
+        <h2>Sobre Nosotros</h2>
+        <div class="about-box">
+            <p><strong>Caracool T</strong> nació en Junio de 2026 al identificar un problema cotidiano en las aulas y talleres: la dificultad de transportar reglas T y escuadras tradicionales sin dañarlas o incomodar el trayecto. Lo que comenzó como un proyecto integrador universitario, hoy representa un paso adelante en el diseño de herramientas creativas.</p>
+            
+            <div class="founders">
+                <div class="founder-profile">
+                    Yael López Vázquez
+                    <span>Co-Fundador y Diseñador</span>
+                </div>
+                <div class="founder-profile">
+                    David Villegas Gonzáles
+                    <span>Co-Fundador y Diseñador</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto">
+        <h2>Contáctenos</h2>
+        <p style="text-align: center; margin-bottom: 2rem;">¿Tienes dudas sobre el proyecto, quieres distribuir o ver prototipos en acción? ¡Escríbenos!</p>
+        <div class="contact-container">
+            <div class="contact-card">
+                <h3>Yael</h3>
+                <p style="margin: 10px 0;">📱 775 225 2733</p>
+                <a href="https://www.instagram.com/yael_ghoti/" target="_blank" class="btn-social">Instagram</a>
+            </div>
+            <div class="contact-card">
+                <h3>David</h3>
+                <p style="margin: 10px 0;">📱 775 163 1461</p>
+                <a href="https://www.instagram.com/bydhavi/" target="_blank" class="btn-social">Instagram</a>
+            </div>
+            <div class="contact-card">
+                <h3>Proyecto Oficial</h3>
+                <p style="margin: 10px 0;">📧 contactocaracool@gmail.com</p>
+                <a href="https://www.instagram.com/caracoolt/" target="_blank" class="btn-social">@caracoolt</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+        <p>&copy; 2026 Caracool T. Todos los derechos reservados. Innovación y Precisión en Movimiento.</p>
+    </footer>
+
+</body>
+</html>
